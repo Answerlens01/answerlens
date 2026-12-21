@@ -3,7 +3,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import { createPlaceholderProcessor, type PlaceholderStore } from "./placeholder.processor.js";
 
-const job = { data: { jobId: "64b7f0c2a1d3e4f5a6b7c8d9" } } as Job<{ jobId: string }>;
+const job = { data: { jobId: "64b7f0c2a1d3e4f5a6b7c8d9", orgId: "org-a" } } as Job<{
+  jobId: string;
+  orgId: string;
+}>;
 
 function fakeStore(overrides: Partial<PlaceholderStore> = {}): PlaceholderStore {
   return {
@@ -19,7 +22,7 @@ describe("placeholder processor", () => {
     const store = fakeStore();
     const result = await createPlaceholderProcessor(store)(job);
     expect(result).toBe("processed: hello");
-    expect(store.markDone).toHaveBeenCalledWith(job.data.jobId, "processed: hello");
+    expect(store.markDone).toHaveBeenCalledWith("org-a", job.data.jobId, "processed: hello");
   });
 
   it("fails when the job record is missing so BullMQ retries it", async () => {
@@ -30,6 +33,6 @@ describe("placeholder processor", () => {
   it("records the failure reason and rethrows", async () => {
     const store = fakeStore({ markDone: vi.fn().mockRejectedValue(new Error("db down")) });
     await expect(createPlaceholderProcessor(store)(job)).rejects.toThrow("db down");
-    expect(store.markFailed).toHaveBeenCalledWith(job.data.jobId, "db down");
+    expect(store.markFailed).toHaveBeenCalledWith("org-a", job.data.jobId, "db down");
   });
 });
