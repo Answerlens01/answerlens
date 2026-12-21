@@ -449,7 +449,7 @@ Consequences baked into the design: request-count caps in the budget logic, resp
 **As of 2026-12-18**
 
 - Done: plan read and reviewed; decisions recorded (rename, free tiers only, nothing trimmed, 15-day schedule); this PLAN.md created; `repo-conventions` skill added to the repo.
-- Not started: all code. The repo contains only README, `.gitignore`, PLAN.md and `.claude/skills/repo-conventions/`.
+- Phase 0 progress (as of PRs #1 to #4, in review): workspace, config loader, shared schemas, API skeleton, worker and queues, tenancy layer, LLM package with mock provider, web shell and design system, CI. Not yet done: ANS-5 (needs the owner's Atlas M0 and Redis Cloud accounts, so the Phase 0 definition of done is not yet verified against live services) and auth (ANS-13).
 - Machine: Node 22.12 present. pnpm not installed. Docker not installed (not needed).
 - Owner actions pending: create accounts and keys for Atlas M0, Redis Cloud, Gemini API, Groq (or OpenRouter). Secrets go only in a local `.env`, never in chat or git.
 - Next: Phase 0, Day 1 (section 7.2). First step is to propose the Phase 0 task list and verify free-tier terms.
