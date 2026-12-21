@@ -6,4 +6,5 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { rules: { "no-console": "warn" } },
+  { files: ["scripts/**"], rules: { "no-console": "off" } },
 );
