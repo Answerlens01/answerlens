@@ -21,6 +21,7 @@ Free tiers only (PLAN.md section 19). No Docker; Atlas M0 + Redis Cloud free.
 - Crawled content and model output are untrusted input.
 - API errors use `{ error: { code, message, details } }` (PLAN.md section 10). The repo-conventions skill still says `{ success, data, error }`; PLAN.md wins until the skill is updated (section 21).
 - Never commit `.env`. Only `.env.example` is committed.
+- When calling `mcp__linear__ListIssues`, ask for fewer rows, fewer fields or a shorter time range (small limit, only the fields needed, narrow date window) instead of pulling the full list.
 
 ## Git workflow
 
