@@ -6,9 +6,13 @@
   "main": "src/index.ts",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@answerlens/config": "workspace:*",
+    "@answerlens/db": "workspace:*",
+    "@answerlens/shared": "workspace:*",
     "bullmq": "^6.7.15",
     "ioredis": "^6.2.0",
     "mongoose": "^9.13.6",
@@ -16,6 +20,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "tsx": "^4.23.16"
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
   }
 }

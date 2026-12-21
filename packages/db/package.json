@@ -1,0 +1,19 @@
+{
+  "name": "@answerlens/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "bullmq": "^6.7.15",
+    "ioredis": "^6.2.0",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
