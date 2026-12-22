@@ -14,7 +14,7 @@ Free tiers only (PLAN.md section 19). No Docker; Atlas M0 + Redis Cloud free.
 ## Conventions
 
 - Zod schemas in `packages/shared`; types come from `z.infer`.
-- All queries scoped by `orgId` via the repository layer. Every new data route ships with a tenant-isolation test.
+- All queries scoped by `orgId` via the repository layer (`createRepository` in `@answerlens/db`). Raw Mongoose models are never exported to routes, services or workers; export only the repository. Every new data route ships with a tenant-isolation test using `expectCrossOrgNotFound` (`apps/api/src/test/cross-org.ts`): org B must get 404, never org A's data.
 - No hardcoded model names, prices, keys or embedding dimensions: config and env only (`packages/config`).
 - Tests use the mock LLM provider. Real provider calls only in named eval/contract scripts.
 - User-supplied URLs go through the SSRF-safe fetcher.

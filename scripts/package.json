@@ -1,0 +1,17 @@
+{
+  "name": "@answerlens/scripts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:connections": "tsx check-connections.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@answerlens/config": "workspace:*",
+    "@answerlens/db": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  }
+}
