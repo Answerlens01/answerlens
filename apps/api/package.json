@@ -6,15 +6,23 @@
   "main": "src/index.ts",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@answerlens/config": "workspace:*",
+    "@answerlens/db": "workspace:*",
+    "@answerlens/shared": "workspace:*",
+    "@bull-board/api": "^9.15.0",
+    "@bull-board/express": "^9.15.0",
     "@node-rs/argon2": "^2.2.2",
+    "bullmq": "^6.7.15",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.6",
     "pino": "^10.4.0",
@@ -28,6 +36,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/supertest": "^7.2.1",
     "supertest": "^7.3.2",
-    "tsx": "^4.23.16"
+    "tsx": "^4.23.16",
+    "vitest": "^5.1.2"
   }
 }

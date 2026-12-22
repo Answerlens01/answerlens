@@ -104,6 +104,7 @@ answerlens/
     llm/          # Provider adapters, cost tracking, structured output helpers, mock provider
     rag/          # Chunking, embedding, hybrid retrieval, generation, verifier
     config/       # Zod-validated env/config loader used by every app
+    db/           # Mongo connection, Redis connection, BullMQ queue factory (shared by api and worker)
   scripts/        # seed:demo, eval, contract tests
   .claude/skills/repo-conventions/SKILL.md   # coding conventions (see section 21)
   PLAN.md
@@ -397,7 +398,8 @@ Read PLAN.md fully. Do not write code yet.
   - Changed "scope tiers decide what gets cut" to "nothing is cut; tiers decide build order", and added the 15-day schedule (7.2).
   - Budget caps now cover request counts as well as dollars, because free tiers are request-limited.
   - Added the status board (section 20) and conventions note (section 21).
-  - Pending verification, to be done at the start of Phase 0: current free-tier terms for Gemini, Groq, Atlas M0 and Redis Cloud.
+  - Pending verification, to be done at the start of Phase 0: current free-tier terms for Gemini, Groq, Atlas M0 and Redis Cloud. First pass recorded in section 19.1 (2026-12-21); items marked unconfirmed remain open.
+  - Added `packages/db` (Mongo connection, Redis connection, BullMQ queue factory, placeholder job model) because the API and the worker both need them and ANS-7 asks for a shared helper. Section 4 updated. Needs owner confirmation.
 
 ## 19. Free-tier-only policy
 
@@ -423,6 +425,22 @@ Terms change often. Verify each item against the provider's current page before 
 | PDF | Playwright (local Chromium) | |
 | Package manager | pnpm via `corepack enable` or `npm i -g pnpm` | Node already includes npm. |
 | Local infra | No Docker. Atlas M0 + Redis Cloud used for dev as well | |
+
+### 19.1 Terms verified on 2026-12-21 (ANS-5)
+
+Checked against web sources, not against live dashboards. Items marked *unconfirmed* must be re-checked on the provider's own page before they are relied on.
+
+| Item | What was found | Effect on the plan |
+|---|---|---|
+| Atlas M0 search indexes | Free clusters allow **3 indexes in total, counting Atlas Search and Vector Search indexes together**. | One vector index on `chunks.embedding` and one text index leaves one spare. Plan index count now. |
+| Atlas M0 storage | About 512 MB per the plan; one source said 500 MB. *Unconfirmed* on the official limits page. | Keep the retention on `runs.rawResponse`. |
+| Atlas Vector Search | Available on the free cluster. | No change. |
+| Redis Cloud free | One 30 MB database, about **30 connections**, one free database per account. Throughput and bandwidth caps (about 100 ops/s, 5 GB per month) are *unconfirmed*. | Connections are limited, so each app shares one Redis connection per role (`packages/db`). Keep queue payloads small. |
+| Gemini free tier and Google Search grounding | Sources conflict. Grounding is reported usable on the free tier, with a daily quota for 2.5 models and a **monthly** allowance (about 5,000 requests) for 3.x models. A 429 was reported when the grounding quota ran out while token quota remained. *Unconfirmed.* | Contract script ANS-19 must record the real quota and what grounding returns. Treat 429 as retryable. Budget caps count grounded requests separately. |
+| Groq free tier | Per-model per-minute and per-day limits, 429 on excess. Commonly cited daily caps are 1,000 requests for most models and 14,400 for the smallest. One source claims a cut to about 100 requests per model per day from mid-December 2026. *Unconfirmed.* | Keep the per-provider request cap configurable and low by default. |
+| OpenRouter free models | `:free` models: about 20 requests per minute and **50 requests per day**, rising to about 1,000 per day after a qualifying credit purchase (not allowed here). | OpenRouter alone cannot carry daily tracking. Prefer Groq as the second provider, and use OpenRouter only as a fallback. |
+
+Plan impact: none of these contradicts a decision in section 2. The tight points are the 3-index limit, the 30 Redis connections, and the Gemini and OpenRouter daily caps.
 
 Consequences baked into the design: request-count caps in the budget logic, response caching, few samples per scheduled run, seeded demo data, and tolerance for HTTP 429 from providers.
 
