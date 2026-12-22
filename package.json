@@ -7,13 +7,16 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm -r --parallel --filter \"./apps/*\" dev",
+    "dev": "pnpm -r --parallel --filter @answerlens/web --filter @answerlens/api --filter @answerlens/worker dev",
     "dev:web": "pnpm --filter @answerlens/web dev",
     "build": "pnpm -r build",
     "lint": "eslint .",
     "format": "prettier --write .",
     "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r --if-present test"
+    "test": "pnpm -r --if-present test",
+    "check:connections": "pnpm --filter @answerlens/scripts check:connections",
+    "test:all": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
